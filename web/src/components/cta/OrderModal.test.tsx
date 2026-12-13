@@ -97,6 +97,29 @@ test('opens the shared modal with compact fields, capped name length, and privac
   expect(screen.queryByRole('link', { name: /cookie/i })).not.toBeInTheDocument();
 });
 
+test('production form submits normally with no captcha keys', () => {
+  vi.stubEnv('PROD', true);
+  vi.stubEnv('VITE_SMARTCAPTCHA_SITE_KEY', '');
+  try {
+    const handleSubmit = vi.fn((event) => event.preventDefault());
+    useLeadFormMock.mockReturnValue(createLeadFormState({ handleSubmit }));
+    render(
+      <MemoryRouter>
+        <OrderModalProvider>
+          <OpenHarness />
+          <OrderModal />
+        </OrderModalProvider>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'open' }));
+    expect(screen.queryByTestId('order-modal-smartcaptcha')).not.toBeInTheDocument();
+    fireEvent.submit(screen.getByRole('textbox', { name: 'Телефон' }).closest('form')!);
+    expect(handleSubmit).toHaveBeenCalledOnce();
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
+
 test('renders Yandex SmartCaptcha in invisible mode and submits with its token', async () => {
   const submitWithSmartCaptchaToken = vi.fn();
   const executeSmartCaptcha = vi.fn();

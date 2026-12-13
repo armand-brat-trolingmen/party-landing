@@ -4,7 +4,7 @@ Use Docker Compose with the main branch and ./compose.yaml. The two independent 
 
 In the Compose Environment tab set VITE_SMARTCAPTCHA_SITE_KEY and SMARTCAPTCHA_SERVER_KEY together. Save and deploy again to rebuild the frontend. The public key alone belongs in the web build. Keep VK_ACCESS_TOKEN and VK_DEFAULT_PEER_ID through VK_DEFAULT_PEER_ID_4 in Dokploy. Do not commit credentials.
 
-Traefik routes party-every-day.ru and www.party-every-day.ru to web port 80. Nginx redirects www, serves the static pages and proxies /api/ to server:8787. Keep the API private. TRUST_PROXY=2 assumes exactly these two proxies. Until both captcha keys are present the API returns 503 for leads. Without a site key the production modal shows the phone number.
+Traefik routes party-every-day.ru and www.party-every-day.ru to web port 80. Nginx redirects www, serves the static pages and proxies /api/ to server:8787. Keep the API private. TRUST_PROXY=2 assumes exactly these two proxies. Leave both keys blank for normal submission without SmartCaptcha. When both are set, verification is mandatory. With just one key the API returns 503 for leads.
 
 The leads volume holds /data/leads.sqlite and /data/backups. Backups run on container start and then daily with 14 days of retention. These local copies do not cover loss of the VPS. Preserve the volume when redeploying.
 

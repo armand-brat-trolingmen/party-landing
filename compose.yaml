@@ -42,7 +42,9 @@ services:
       - sh
       - -ec
       - |
-        if [ -z "$$SMARTCAPTCHA_SERVER_KEY" ] || [ -z "$$SMARTCAPTCHA_SITE_KEY" ]; then
+        if [ -z "$$SMARTCAPTCHA_SERVER_KEY" ] && [ -z "$$SMARTCAPTCHA_SITE_KEY" ]; then
+          export SMARTCAPTCHA_REQUIRED=false
+        elif [ -z "$$SMARTCAPTCHA_SERVER_KEY" ] || [ -z "$$SMARTCAPTCHA_SITE_KEY" ]; then
           export LEADS_ENABLED=false
         fi
         exec node dist/index.js
