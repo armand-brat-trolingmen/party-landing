@@ -55,7 +55,7 @@ test('keeps the success state for thirty seconds before resetting the CTA button
   });
 
   expect(screen.getByTestId('lead-form-status')).toHaveTextContent('success');
-  expect(window.ym).toHaveBeenCalledWith(108614702, 'reachGoal', 'form_submit');
+  expect(window.ym).toHaveBeenCalledWith(115063234, 'reachGoal', 'form_submit');
 
   act(() => {
     vi.advanceTimersByTime(29_000);
