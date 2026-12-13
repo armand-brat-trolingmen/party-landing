@@ -11,7 +11,8 @@ test('index html defines production-friendly SEO tags for the landing page', () 
   expect(html).not.toContain('googletagmanager.com');
   expect(html).not.toContain('GTM-TL8KRHKH');
   expect(html).toContain('name="yandex-verification"');
-  expect(html).toContain('content="70515ede813a5a7e"');
+  expect(html).toContain('content="6ef704eb622e61f0"');
+  expect(html).toContain('<meta name="google-site-verification" content="L52rxiEq3vIjCGe4sgr3xy5ejY-fRnCURFLxi5nDHu0" />');
   expect(html).not.toContain(['07b2ceb2', 'a2824f8f'].join(''));
   expect(html).toContain('https://mc.yandex.ru/metrika/tag.js?id=108614702');
   expect(html).toContain("ym(108614702, 'init'");
