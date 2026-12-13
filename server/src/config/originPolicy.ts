@@ -1,8 +1,8 @@
 const DEFAULT_ALLOWED_ORIGINS = [
-  'https://party-everyday.ru',
-  'https://www.party-everyday.ru',
-  'http://party-everyday.ru',
-  'http://www.party-everyday.ru',
+  'https://party-every-day.ru',
+  'https://www.party-every-day.ru',
+  'http://party-every-day.ru',
+  'http://www.party-every-day.ru',
 ];
 
 const LOCALHOST_HOSTS = new Set(['localhost', '127.0.0.1']);

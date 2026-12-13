@@ -26,7 +26,7 @@
 - `PORT=8787`
 - `DB_PATH=./data/leads.sqlite`
 - `TRUST_PROXY=1`
-- `ALLOWED_ORIGINS=https://party-everyday.ru,https://www.party-everyday.ru,http://party-everyday.ru,http://www.party-everyday.ru`
+- `ALLOWED_ORIGINS=https://party-every-day.ru,https://www.party-every-day.ru,http://party-every-day.ru,http://www.party-every-day.ru`
 - `VK_ENABLED=true`
 - `VK_ACCESS_TOKEN=...`
 - `VK_DEFAULT_PEER_ID=...`
@@ -52,10 +52,10 @@
 ## Безопасность API
 
 Сервер принимает `POST /api/leads` только с:
-- `https://party-everyday.ru`
-- `https://www.party-everyday.ru`
-- `http://party-everyday.ru`
-- `http://www.party-everyday.ru`
+- `https://party-every-day.ru`
+- `https://www.party-every-day.ru`
+- `http://party-every-day.ru`
+- `http://www.party-every-day.ru`
 - `http://localhost:*`
 - `http://127.0.0.1:*`
 
@@ -114,7 +114,7 @@ npm run dev:web
 ```bash
 curl -X POST http://127.0.0.1:8787/api/leads \
   -H "Content-Type: application/json" \
-  -H "Origin: https://party-everyday.ru" \
+  -H "Origin: https://party-every-day.ru" \
   -d "{\"name\":\"Иван\",\"phone\":\"+7 (999) 123 45 67\"}"
 ```
 

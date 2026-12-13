@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, type FormEvent } from 'react';
+import { contacts } from '../../content/contacts';
 import { LEAD_ATTRIBUTION_FIELDS } from '../../features/trafficSource/attribution';
 import { useLeadForm } from '../../features/leads/useLeadForm';
 import { useOrderModal } from './useOrderModal';
@@ -206,100 +207,107 @@ export function OrderModal() {
           </button>
         </div>
 
-        <form className={styles.form} onSubmit={handleSmartCaptchaSubmit} noValidate>
-          <label className={styles.honeypot} aria-hidden="true">
-            <span>Company</span>
-            <input
-              name="company"
-              autoComplete="off"
-              tabIndex={-1}
-              value={leadForm.honeypotValue}
-              onChange={leadForm.handleHoneypotChange}
+        {import.meta.env.PROD && !smartCaptchaSiteKey ? (
+          <p role="status">
+            Онлайн-заявки временно недоступны. Позвоните нам по номеру{' '}
+            <a href={contacts.phone.href}>{contacts.phone.display}</a>.
+          </p>
+        ) : (
+          <form className={styles.form} onSubmit={handleSmartCaptchaSubmit} noValidate>
+            <label className={styles.honeypot} aria-hidden="true">
+              <span>Company</span>
+              <input
+                name="company"
+                autoComplete="off"
+                tabIndex={-1}
+                value={leadForm.honeypotValue}
+                onChange={leadForm.handleHoneypotChange}
+              />
+            </label>
+
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Имя</span>
+              <input
+                className={styles.input}
+                name="name"
+                autoComplete="name"
+                maxLength={16}
+                placeholder="Как к вам обращаться"
+                value={leadForm.values.name}
+                onChange={leadForm.handleNameChange}
+                aria-invalid={isNameInvalid}
+              />
+            </label>
+
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Телефон</span>
+              <input
+                className={styles.input}
+                name="phone"
+                autoComplete="tel"
+                placeholder="+7 (999) 999-99-99"
+                inputMode="tel"
+                value={leadForm.values.phone}
+                onChange={leadForm.handlePhoneChange}
+                aria-invalid={isPhoneInvalid}
+              />
+            </label>
+
+            {LEAD_ATTRIBUTION_FIELDS.map((field) => (
+              <input key={field} type="hidden" name={field} value={leadForm.attributionValues[field] ?? ''} readOnly />
+            ))}
+            <input type="hidden" name="form_started_at" value={leadForm.formStartedAt} readOnly />
+            <input type="hidden" name="smartcaptcha_token" value={leadForm.smartCaptchaToken} readOnly />
+
+            {/* SmartCaptcha stays scoped to lead form submit and does not affect indexable pages globally. */}
+            <SmartCaptchaField
+              onToken={handleSmartCaptchaToken}
+              onExecuteReady={handleSmartCaptchaExecuteReady}
             />
-          </label>
 
-          <label className={styles.field}>
-            <span className={styles.fieldLabel}>Имя</span>
-            <input
-              className={styles.input}
-              name="name"
-              autoComplete="name"
-              maxLength={16}
-              placeholder="Как к вам обращаться"
-              value={leadForm.values.name}
-              onChange={leadForm.handleNameChange}
-              aria-invalid={isNameInvalid}
-            />
-          </label>
-
-          <label className={styles.field}>
-            <span className={styles.fieldLabel}>Телефон</span>
-            <input
-              className={styles.input}
-              name="phone"
-              autoComplete="tel"
-              placeholder="+7 (999) 999-99-99"
-              inputMode="tel"
-              value={leadForm.values.phone}
-              onChange={leadForm.handlePhoneChange}
-              aria-invalid={isPhoneInvalid}
-            />
-          </label>
-
-          {LEAD_ATTRIBUTION_FIELDS.map((field) => (
-            <input key={field} type="hidden" name={field} value={leadForm.attributionValues[field] ?? ''} readOnly />
-          ))}
-          <input type="hidden" name="form_started_at" value={leadForm.formStartedAt} readOnly />
-          <input type="hidden" name="smartcaptcha_token" value={leadForm.smartCaptchaToken} readOnly />
-
-          {/* SmartCaptcha stays scoped to lead form submit and does not affect indexable pages globally. */}
-          <SmartCaptchaField
-            onToken={handleSmartCaptchaToken}
-            onExecuteReady={handleSmartCaptchaExecuteReady}
-          />
-
-          <button
-            type="submit"
-            className={`${styles.submitButton} ${isSuccess ? styles.submitButtonSuccess : ''} ${isError ? styles.submitButtonError : ''}`}
-            disabled={leadForm.isSubmitDisabled}
-          >
-            {isSuccess ? (
-              <span className={styles.buttonStateContent}>
-                <span
-                  className={`${styles.buttonStateIcon} ${styles.buttonStateIconSuccess}`}
-                  data-testid="order-modal-submit-success-icon"
-                  aria-hidden="true"
-                >
-                  <span className={styles.buttonStateMark}>✓</span>
+            <button
+              type="submit"
+              className={`${styles.submitButton} ${isSuccess ? styles.submitButtonSuccess : ''} ${isError ? styles.submitButtonError : ''}`}
+              disabled={leadForm.isSubmitDisabled}
+            >
+              {isSuccess ? (
+                <span className={styles.buttonStateContent}>
+                  <span
+                    className={`${styles.buttonStateIcon} ${styles.buttonStateIconSuccess}`}
+                    data-testid="order-modal-submit-success-icon"
+                    aria-hidden="true"
+                  >
+                    <span className={styles.buttonStateMark}>✓</span>
+                  </span>
+                  <span>Успешно</span>
                 </span>
-                <span>Успешно</span>
-              </span>
-            ) : isError ? (
-              <span className={styles.buttonStateContent}>
-                <span
-                  className={`${styles.buttonStateIcon} ${styles.buttonStateIconError}`}
-                  data-testid="order-modal-submit-error-icon"
-                  aria-hidden="true"
-                >
-                  <span className={styles.buttonStateMark}>×</span>
+              ) : isError ? (
+                <span className={styles.buttonStateContent}>
+                  <span
+                    className={`${styles.buttonStateIcon} ${styles.buttonStateIconError}`}
+                    data-testid="order-modal-submit-error-icon"
+                    aria-hidden="true"
+                  >
+                    <span className={styles.buttonStateMark}>×</span>
+                  </span>
+                  <span>Неуспешно</span>
                 </span>
-                <span>Неуспешно</span>
-              </span>
-            ) : (
-              leadForm.submitLabel
-            )}
-          </button>
+              ) : (
+                leadForm.submitLabel
+              )}
+            </button>
 
-          {isError ? (
-            <p className={`${styles.feedback} ${styles.feedbackError}`} aria-live="polite">
-              {leadForm.statusMessage}
-            </p>
-          ) : null}
+            {isError ? (
+              <p className={`${styles.feedback} ${styles.feedbackError}`} aria-live="polite">
+                {leadForm.statusMessage}
+              </p>
+            ) : null}
 
-          <span className={styles.visuallyHidden} aria-live="polite">
-            {leadForm.status === 'loading' ? 'Отправляем заявку' : isSuccess ? 'Заявка отправлена' : isError ? 'Заявка не отправлена' : ''}
-          </span>
-        </form>
+            <span className={styles.visuallyHidden} aria-live="polite">
+              {leadForm.status === 'loading' ? 'Отправляем заявку' : isSuccess ? 'Заявка отправлена' : isError ? 'Заявка не отправлена' : ''}
+            </span>
+          </form>
+        )}
 
         <p className={styles.consent}>
           Отправляя форму вы принимаете условия передачи данных и согласны с{' '}

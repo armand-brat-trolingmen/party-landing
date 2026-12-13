@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = 'https://party-everyday.ru';
+const DEFAULT_SITE_URL = 'https://party-every-day.ru';
 const DEFAULT_SITE_NAME = 'Праздник каждый день';
 const DEFAULT_LOCALE_VALUE = 'ru_RU';
 const DEFAULT_OG_IMAGE_PATH_VALUE = '/og-image.png?v=20260424';

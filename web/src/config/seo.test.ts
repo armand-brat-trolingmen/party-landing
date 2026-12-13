@@ -61,17 +61,17 @@ test('offering structured data includes local business context and breadcrumb na
         expect.objectContaining({
           position: 1,
           name: siteConfig.brand.name,
-          item: 'https://party-everyday.ru/',
+          item: 'https://party-every-day.ru/',
         }),
         expect.objectContaining({
           position: 2,
           name: 'Услуги',
-          item: 'https://party-everyday.ru/#services',
+          item: 'https://party-every-day.ru/#services',
         }),
         expect.objectContaining({
           position: 3,
           name: offering?.name,
-          item: `https://party-everyday.ru/services/${offering?.slug}/`,
+          item: `https://party-every-day.ru/services/${offering?.slug}/`,
         }),
       ],
     }),
@@ -80,11 +80,11 @@ test('offering structured data includes local business context and breadcrumb na
 
 test('page URLs use the slash-final static hosting format without changing asset URLs', () => {
   expect(toAbsolutePageUrl('/services/chocolate-fountain')).toBe(
-    'https://party-everyday.ru/services/chocolate-fountain/',
+    'https://party-every-day.ru/services/chocolate-fountain/',
   );
-  expect(toAbsolutePageUrl('/extras/cart-rental/')).toBe('https://party-everyday.ru/extras/cart-rental/');
-  expect(toAbsolutePageUrl('/#services')).toBe('https://party-everyday.ru/#services');
-  expect(toAbsoluteUrl('/brand-logo.png')).toBe('https://party-everyday.ru/brand-logo.png');
+  expect(toAbsolutePageUrl('/extras/cart-rental/')).toBe('https://party-every-day.ru/extras/cart-rental/');
+  expect(toAbsolutePageUrl('/#services')).toBe('https://party-every-day.ru/#services');
+  expect(toAbsoluteUrl('/brand-logo.png')).toBe('https://party-every-day.ru/brand-logo.png');
 });
 
 test('extra structured data points breadcrumb collection links to a real homepage section', () => {
@@ -100,7 +100,7 @@ test('extra structured data points breadcrumb collection links to a real homepag
       itemListElement: expect.arrayContaining([
         expect.objectContaining({
           position: 2,
-          item: 'https://party-everyday.ru/#extras',
+          item: 'https://party-every-day.ru/#extras',
         }),
       ]),
     }),
@@ -131,12 +131,12 @@ test('article structured data includes article breadcrumb and FAQ graph', () => 
         expect.objectContaining({
           position: 2,
           name: 'Статьи',
-          item: 'https://party-everyday.ru/articles/',
+          item: 'https://party-every-day.ru/articles/',
         }),
         expect.objectContaining({
           position: 3,
           name: article?.h1,
-          item: 'https://party-everyday.ru/articles/arenda-fudtraka-na-meropriyatie/',
+          item: 'https://party-every-day.ru/articles/arenda-fudtraka-na-meropriyatie/',
         }),
       ]),
     }),

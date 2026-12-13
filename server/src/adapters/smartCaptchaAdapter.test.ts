@@ -25,7 +25,7 @@ describe('createSmartCaptchaVerifier', () => {
   test('verifies a token against Yandex SmartCaptcha with remote ip', async () => {
     const fetchImpl = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ status: 'ok', message: '', host: 'party-everyday.ru' }),
+      json: async () => ({ status: 'ok', message: '', host: 'party-every-day.ru' }),
     });
     const verifier = createSmartCaptchaVerifier({
       serverKey: 'server-key',

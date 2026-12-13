@@ -7,6 +7,7 @@ Allow: /images/
 Allow: /favicon.ico
 Allow: /manifest.json
 Allow: /sitemap.xml
+Sitemap: __SITE_URL__/sitemap.xml
 
 Disallow: /api/
 Disallow: /admin/

@@ -47,7 +47,8 @@ const originPolicy = createOriginPolicy({
   allowedOrigins: process.env.ALLOWED_ORIGINS,
 });
 
-if (smartCaptchaRequired && !smartCaptchaServerKey.trim()) {
+const leadsEnabled = process.env.LEADS_ENABLED !== 'false';
+if (leadsEnabled && smartCaptchaRequired && !smartCaptchaServerKey.trim()) {
   throw new Error('SMARTCAPTCHA_SERVER_KEY is required when SMARTCAPTCHA_REQUIRED=true');
 }
 
@@ -74,6 +75,7 @@ const leadService = createLeadService({
 });
 
 const app = createApp({
+  leadsEnabled,
   leadService,
   originPolicy,
   leadsRateLimitWindowMs,

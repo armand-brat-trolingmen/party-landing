@@ -37,7 +37,7 @@ test('renders privacy page with the shared legal shell and live footer contacts'
   expect(screen.queryByText(/Этот документ описывает/i)).not.toBeInTheDocument();
   expect(screen.queryByText(/Актуально на/i)).not.toBeInTheDocument();
   expect(screen.queryByText(/\+7\s*\(999\)\s*999-99-99/)).not.toBeInTheDocument();
-  expect(screen.queryByText(/contact@party-everyday\.ru/i)).not.toBeInTheDocument();
+  expect(screen.queryByText(/contact@party-every-day\.ru/i)).not.toBeInTheDocument();
 });
 
 test('keeps distinct legal page titles while rendering the real offer and cookie documents', () => {

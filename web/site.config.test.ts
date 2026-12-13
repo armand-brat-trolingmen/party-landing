@@ -20,9 +20,9 @@ test('site config loads without a process global for browser-like runtimes', () 
   });
 
   expect(JSON.parse(output.trim())).toEqual({
-    siteUrl: 'https://party-everyday.ru',
+    siteUrl: 'https://party-every-day.ru',
     siteName: 'Праздник каждый день',
     defaultLocale: 'ru_RU',
-    ogImageUrl: 'https://party-everyday.ru/og-image.png?v=20260424',
+    ogImageUrl: 'https://party-every-day.ru/og-image.png?v=20260424',
   });
 });

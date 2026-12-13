@@ -68,6 +68,7 @@ function sendRateLimitedResponse(response: Response, retryAfterSeconds: number |
 }
 
 export function createApp({
+  leadsEnabled = true,
   leadService,
   originPolicy,
   leadsRateLimitWindowMs,
@@ -76,6 +77,7 @@ export function createApp({
   healthRateLimitMaxRequests,
   trustProxy = false,
 }: {
+  leadsEnabled?: boolean;
   leadService: LeadService;
   originPolicy: OriginPolicy;
   leadsRateLimitWindowMs: number;
@@ -120,6 +122,12 @@ export function createApp({
       service: 'server',
     });
   };
+
+  if (!leadsEnabled) {
+    app.use('/api/leads', (_request, response) => {
+      response.status(503).json({ error: 'Applications temporarily unavailable' });
+    });
+  }
 
   app.get('/healthz', hardLimitByIp(healthRateLimiter), sendHealth);
   app.get('/api/healthz', hardLimitByIp(healthRateLimiter), sendHealth);

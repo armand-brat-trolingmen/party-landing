@@ -7,7 +7,27 @@ import { createLeadsRepository } from '../db/leadsRepository';
 import { runMigrations } from '../db/migrate';
 import { createLeadService } from '../services/leadService';
 
-const FIRST_PARTY_ORIGIN = 'https://party-everyday.ru';
+const FIRST_PARTY_ORIGIN = 'https://party-every-day.ru';
+
+test('paused forms reject submissions before processing personal data', async () => {
+  const db = createDatabase(':memory:');
+  runMigrations(db);
+  const app = createApp({
+    leadsEnabled: false,
+    leadService: createLeadService({
+      repository: createLeadsRepository(db),
+      vkAdapter: { sendLeadNotification: vi.fn() },
+    }),
+    originPolicy: createOriginPolicy({}),
+    leadsRateLimitWindowMs: 60000,
+    leadsRateLimitMaxRequests: 5,
+    healthRateLimitWindowMs: 60000,
+    healthRateLimitMaxRequests: 60,
+  });
+  await request(app).post('/api/leads').set('Origin', FIRST_PARTY_ORIGIN).send({}).expect(503);
+  await request(app).get('/healthz').expect(200);
+  db.close();
+});
 
 describe('GET /healthz', () => {
   test('returns service health payload', async () => {
@@ -373,7 +393,7 @@ describe('POST /api/leads', () => {
 
     const response = await request(app)
       .post('/api/leads')
-      .set('Referer', 'https://party-everyday.ru/services/')
+      .set('Referer', 'https://party-every-day.ru/services/')
       .send({
         name: 'Anna',
         phone: '+7 (999) 111 22 33',

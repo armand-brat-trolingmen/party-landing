@@ -21,6 +21,5 @@ test('public robots.txt exists and allows public pages while blocking service pa
   expect(robots).toContain('Disallow: /node_modules/');
   expect(robots).toContain('Disallow: /server/');
   expect(robots).toContain('Disallow: /src/');
-  expect(robots).not.toContain('Sitemap:');
-  expect(robots).not.toContain('__SITE_URL__');
+  expect(robots).toContain('Sitemap: __SITE_URL__/sitemap.xml');
 });

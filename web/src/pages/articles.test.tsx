@@ -38,5 +38,5 @@ test('articles index writes canonical SEO tags', () => {
   renderArticlesPage();
 
   expect(document.title).toContain('Статьи');
-  expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://party-everyday.ru/articles/');
+  expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://party-every-day.ru/articles/');
 });

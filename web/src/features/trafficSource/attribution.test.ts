@@ -26,7 +26,7 @@ afterEach(() => {
 describe('lead attribution', () => {
   test('prefers utm data when it exists', () => {
     const source = resolveLeadSource(
-      new URL('https://party-everyday.ru/?utm_source=yandex&utm_medium=cpc'),
+      new URL('https://party-every-day.ru/?utm_source=yandex&utm_medium=cpc'),
       'https://google.com/search',
     );
 
@@ -35,7 +35,7 @@ describe('lead attribution', () => {
 
   test('detects avito as a separate source and keeps the full referrer url', () => {
     const source = resolveLeadSource(
-      new URL('https://party-everyday.ru/'),
+      new URL('https://party-every-day.ru/'),
       'https://www.avito.ru/moskva/predlozheniya_uslug/sladkaya_vata_123456789',
     );
 
@@ -46,7 +46,7 @@ describe('lead attribution', () => {
 
   test('falls back to the full external referrer url when the source is unknown', () => {
     const source = resolveLeadSource(
-      new URL('https://party-everyday.ru/'),
+      new URL('https://party-every-day.ru/'),
       'https://partner.example.com/campaign?from=banner',
     );
 
@@ -54,14 +54,14 @@ describe('lead attribution', () => {
   });
 
   test('stores first source once and keeps updating last source from new visits', () => {
-    ensureLeadSourceCookies('https://party-everyday.ru/', 'https://google.com/search');
+    ensureLeadSourceCookies('https://party-every-day.ru/', 'https://google.com/search');
     expect(getStoredLeadSources()).toEqual({
       firstLeadSource: 'Google поиск',
       lastLeadSource: 'Google поиск',
     });
 
     ensureLeadSourceCookies(
-      'https://party-everyday.ru/',
+      'https://party-every-day.ru/',
       'https://www.avito.ru/moskva/predlozheniya_uslug/sladkaya_vata_123456789',
     );
     expect(getStoredLeadSources()).toEqual({
@@ -71,8 +71,8 @@ describe('lead attribution', () => {
   });
 
   test('does not overwrite the last source on internal site transitions', () => {
-    ensureLeadSourceCookies('https://party-everyday.ru/', 'https://vk.com/');
-    ensureLeadSourceCookies('https://party-everyday.ru/services/popcorn', 'https://party-everyday.ru/');
+    ensureLeadSourceCookies('https://party-every-day.ru/', 'https://vk.com/');
+    ensureLeadSourceCookies('https://party-every-day.ru/services/popcorn', 'https://party-every-day.ru/');
 
     expect(getStoredLeadSources()).toEqual({
       firstLeadSource: 'Переход из VK',
@@ -82,7 +82,7 @@ describe('lead attribution', () => {
 
   test('stores first touch once and updates last touch plus visit count', () => {
     ensureLeadAttributionCookies(
-      'https://party-everyday.ru/?utm_source=yandex&utm_medium=cpc&utm_campaign=spring',
+      'https://party-every-day.ru/?utm_source=yandex&utm_medium=cpc&utm_campaign=spring',
       '',
       new Date('2026-04-01T10:00:00.000Z'),
     );
@@ -102,7 +102,7 @@ describe('lead attribution', () => {
     });
 
     ensureLeadAttributionCookies(
-      'https://party-everyday.ru/',
+      'https://party-every-day.ru/',
       '',
       new Date('2026-04-02T10:00:00.000Z'),
     );
@@ -124,7 +124,7 @@ describe('lead attribution', () => {
 
   test('stores external referrer when utm tags are absent', () => {
     ensureLeadAttributionCookies(
-      'https://party-everyday.ru/',
+      'https://party-every-day.ru/',
       'https://partner.example.com/campaign',
       new Date('2026-04-03T10:00:00.000Z'),
     );
