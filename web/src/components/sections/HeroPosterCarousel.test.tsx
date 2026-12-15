@@ -79,3 +79,18 @@ test('renders responsive hero media with explicit dimensions and keeps non-activ
   expect(images[2]).toHaveAttribute('loading', 'lazy');
   expect(images[2]).toHaveAttribute('fetchpriority', 'low');
 });
+
+test('keeps the first poster still when reduced motion is requested', () => {
+  vi.useFakeTimers();
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  try {
+    render(<HeroPosterCarousel slides={slides} />);
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+    expect(screen.getByTestId('hero-poster-carousel')).toHaveAttribute('data-active-index', '0');
+  } finally {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  }
+});

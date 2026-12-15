@@ -27,11 +27,24 @@ export function HeroPosterCarousel({ slides, intervalMs = 3000 }: HeroPosterCaro
       return;
     }
 
-    const intervalId = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, intervalMs);
+    const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    let timer: number | undefined;
+    const syncPlayback = () => {
+      window.clearInterval(timer);
+      if (motion?.matches || document.hidden) return;
+      timer = window.setInterval(() => {
+        setActiveIndex((current) => (current + 1) % slides.length);
+      }, intervalMs);
+    };
 
-    return () => window.clearInterval(intervalId);
+    syncPlayback();
+    motion?.addEventListener?.('change', syncPlayback);
+    document.addEventListener('visibilitychange', syncPlayback);
+    return () => {
+      window.clearInterval(timer);
+      motion?.removeEventListener?.('change', syncPlayback);
+      document.removeEventListener('visibilitychange', syncPlayback);
+    };
   }, [intervalMs, slides.length]);
 
   return (

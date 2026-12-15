@@ -1,4 +1,4 @@
-import { getMediaFragmentShader } from './CircularGallery';
+import { getMediaFragmentShader } from './galleryShader';
 
 test('uses a contain shader branch that preserves the full image inside the plane', () => {
   const shader = getMediaFragmentShader('contain');

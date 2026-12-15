@@ -681,7 +681,7 @@
   .header[data-header-state='compact'] .brand {
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--header-brand-gap);
-    max-width: calc(100% - var(--header-menu-size) - 1rem);
+    max-width: 100%;
     margin-left: -0.34rem;
   }
 
@@ -692,7 +692,10 @@
   .header[data-header-state='compact'] .brandText {
     opacity: 1;
     visibility: visible;
-    max-width: var(--header-brand-text-max-width);
+    width: max-content;
+    max-width: 100%;
+    justify-self: center;
+    padding-inline: 1px;
     overflow: visible;
     pointer-events: auto;
     transform: translate3d(var(--mobile-brand-text-shift), 0, 0) scale(1);
@@ -838,5 +841,16 @@
 
   .header[data-header-state='rest'] .brandPlate {
     transform: translateX(-0.14rem);
+  }
+}
+
+@media (max-width: 960px) and (max-height: 500px) {
+  .header {
+    --header-pad-top-rest: calc(0.25rem + env(safe-area-inset-top, 0px));
+    --header-pad-bottom-rest: 0.3rem;
+    --header-inner-pad-y-rest: 0.5rem;
+    --header-brand-plate-size-rest: 3.2rem;
+    --header-logo-scale-rest: 1.9;
+    --header-mobile-inner-min-height-rest: 3.2rem;
   }
 }

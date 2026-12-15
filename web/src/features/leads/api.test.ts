@@ -21,7 +21,9 @@ function setCookie(name: string, value: string) {
   document.cookie = `${name}=${encodeURIComponent(value)}; path=/`;
 }
 
+beforeEach(() => { document.cookie = 'party_analytics_v1=yes; path=/'; });
 afterEach(() => {
+  document.cookie = 'party_analytics_v1=; Max-Age=0; path=/';
   for (const name of attributionCookieNames) {
     document.cookie = `${name}=; Max-Age=0; path=/`;
   }
@@ -80,4 +82,13 @@ describe('submitLead', () => {
       }),
     );
   });
+});
+
+test('without consent strips old visit data while keeping callback fields', async () => {
+  document.cookie = 'party_analytics_v1=no; path=/';
+  setCookie('party_lead_first_referrer', 'old');
+  const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+  vi.stubGlobal('fetch', fetchMock);
+  await submitLead({ name: 'Анна', phone: '123', first_utm_source: 'old' });
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ name: 'Анна', phone: '123' });
 });

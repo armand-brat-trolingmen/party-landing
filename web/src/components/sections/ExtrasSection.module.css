@@ -49,6 +49,8 @@
   position: relative;
   display: grid;
   grid-template-areas: 'media';
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   align-items: end;
   justify-items: center;
   width: 100%;
@@ -64,9 +66,9 @@
 
 .visualPicture {
   grid-area: media;
-  display: grid;
-  align-items: end;
-  justify-items: center;
+  min-width: 0;
+  min-height: 0;
+  display: block;
   width: 100%;
   height: 100%;
 }

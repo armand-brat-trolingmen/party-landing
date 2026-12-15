@@ -940,7 +940,7 @@
   }
 
   .serviceHeroVisual {
-    min-height: 15rem;
+    min-height: clamp(15rem, calc(100vw - 5rem), 20rem);
     order: -1;
   }
 

@@ -127,6 +127,7 @@ function SmartCaptchaField({
 export function OrderModal() {
   const { isOpen, closeModal } = useOrderModal();
   const leadForm = useLeadForm();
+  const { submitWithSmartCaptchaToken } = leadForm;
   const executeSmartCaptchaRef = useRef<(() => void) | null>(null);
   const isSuccess = leadForm.status === 'success';
   const isError = leadForm.status === 'error' && Boolean(leadForm.statusMessage);
@@ -138,9 +139,9 @@ export function OrderModal() {
         return;
       }
 
-      void leadForm.submitWithSmartCaptchaToken(token);
+      void submitWithSmartCaptchaToken(token);
     },
-    [leadForm.submitWithSmartCaptchaToken],
+    [submitWithSmartCaptchaToken],
   );
 
   const handleSmartCaptchaExecuteReady = useCallback((execute: (() => void) | null) => {
@@ -206,7 +207,7 @@ export function OrderModal() {
           </button>
         </div>
 
-        <form className={styles.form} onSubmit={handleSmartCaptchaSubmit} noValidate>
+        <form className={`${styles.form} ym-hide-content`} onSubmit={handleSmartCaptchaSubmit} noValidate>
           <label className={styles.honeypot} aria-hidden="true">
             <span>Company</span>
             <input
@@ -221,7 +222,7 @@ export function OrderModal() {
           <label className={styles.field}>
             <span className={styles.fieldLabel}>Имя</span>
             <input
-              className={styles.input}
+              className={`${styles.input} ym-disable-keys`}
               name="name"
               autoComplete="name"
               maxLength={16}
@@ -235,7 +236,7 @@ export function OrderModal() {
           <label className={styles.field}>
             <span className={styles.fieldLabel}>Телефон</span>
             <input
-              className={styles.input}
+              className={`${styles.input} ym-disable-keys`}
               name="phone"
               autoComplete="tel"
               placeholder="+7 (999) 999-99-99"
@@ -302,7 +303,7 @@ export function OrderModal() {
         </form>
 
         <p className={styles.consent}>
-          Отправляя форму вы принимаете условия передачи данных и согласны с{' '}
+          Укажите своё имя и телефон. Сотрудник получит заявку через ВКонтакте и перезвонит. Дата не бронируется. Ознакомьтесь с{' '}
           <a className={styles.consentLink} href="/privacy/">
             политикой конфиденциальности
           </a>

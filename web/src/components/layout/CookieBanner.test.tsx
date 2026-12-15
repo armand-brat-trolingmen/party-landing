@@ -3,36 +3,27 @@ import { CookieBanner } from './CookieBanner';
 
 afterEach(() => {
   cleanup();
-  document.cookie = 'party_cookie_consent=; Max-Age=0; path=/';
-  vi.restoreAllMocks();
+  for (const cookie of document.cookie.split('; ')) document.cookie = cookie.split('=')[0] + '=; Max-Age=0; Path=/';
 });
 
-test('shows collapsed consent copy, expands details, and links to privacy and cookie policy pages', () => {
+test('legacy dismissal does not enable analytics and refusal is remembered', () => {
+  document.cookie = 'party_cookie_consent=accepted; Path=/';
+  document.cookie = 'party_lead_first_source=old; Path=/';
   render(<CookieBanner />);
-
-  expect(screen.getByText(/Пользуясь сайтом, вы соглашаетесь с использованием cookies/i)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /политикой конфиденциальности/i })).toHaveAttribute('href', '/privacy/');
-  expect(
-    screen.queryByText(/Продолжая использовать сайт, Вы соглашаетесь с использованием cookies/i),
-  ).not.toBeInTheDocument();
-
-  fireEvent.click(screen.getByRole('button', { name: /Подробнее/i }));
-
-  expect(screen.getByRole('link', { name: /политикой использования cookie/i })).toHaveAttribute('href', '/cookies/');
-  expect(
-    screen.getByText(/Продолжая использовать сайт, Вы соглашаетесь с использованием cookies/i),
-  ).toBeInTheDocument();
+  expect(document.cookie).not.toContain('party_lead_visits_count');
+  fireEvent.click(screen.getByText('Подробнее'));
+  expect(screen.getByText('политике использования cookie')).toHaveAttribute('href', '/cookies/');
+  fireEvent.click(screen.getByText('Отклонить'));
+  expect(document.cookie).toContain('party_analytics_v1=no');
+  expect(document.cookie).not.toContain('party_lead_');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  fireEvent(window, new Event('party:privacy'));
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
 });
 
-test('hides permanently after accept until browser cookies are cleared', () => {
-  const { rerender } = render(<CookieBanner />);
-
-  fireEvent.click(screen.getByRole('button', { name: /Хорошо/i }));
-
-  expect(screen.queryByRole('dialog', { name: /использование cookies/i })).not.toBeInTheDocument();
-  expect(document.cookie).toContain('party_cookie_consent=accepted');
-
-  rerender(<CookieBanner />);
-
-  expect(screen.queryByRole('dialog', { name: /использование cookies/i })).not.toBeInTheDocument();
+test('accepting enables attribution', () => {
+  render(<CookieBanner />);
+  fireEvent.click(screen.getByText('Разрешить'));
+  expect(document.cookie).toContain('party_analytics_v1=yes');
+  expect(document.cookie).toContain('party_lead_visits_count');
 });

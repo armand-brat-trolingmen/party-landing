@@ -1,5 +1,4 @@
 import { lazy, startTransition, Suspense, useEffect, useState, type ReactNode } from 'react';
-import { ensureLeadSourceCookies } from '../../features/trafficSource/attribution';
 import { useOrderModal } from '../cta/useOrderModal';
 import { OrderModalProvider } from '../cta/OrderModalContext';
 import { CookieBanner } from './CookieBanner';
@@ -65,9 +64,6 @@ function DeferredOrderModal() {
 }
 
 export function SiteShell({ children, motionPath, mainClassName, legalMode = false }: SiteShellProps) {
-  useEffect(() => {
-    ensureLeadSourceCookies();
-  }, []);
 
   return (
     <OrderModalProvider>

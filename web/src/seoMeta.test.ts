@@ -14,9 +14,7 @@ test('index html defines production-friendly SEO tags for the landing page', () 
   expect(html).toContain('content="6ef704eb622e61f0"');
   expect(html).toContain('<meta name="google-site-verification" content="L52rxiEq3vIjCGe4sgr3xy5ejY-fRnCURFLxi5nDHu0" />');
   expect(html).not.toContain(['07b2ceb2', 'a2824f8f'].join(''));
-  expect(html).toContain('https://mc.yandex.ru/metrika/tag.js?id=115063234');
-  expect(html).toContain("ym(115063234, 'init'");
-  expect(html).toContain('https://mc.yandex.ru/watch/115063234');
+  expect(html).not.toContain('mc.yandex.ru');
   expect(iconLinks).toHaveLength(1);
   expect(html).toContain('rel="icon" href="/favicon.ico" sizes="any"');
   expect(html).not.toContain('favicon-32.png');

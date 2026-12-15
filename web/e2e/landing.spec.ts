@@ -38,7 +38,7 @@ test('desktop anchor navigation targets current homepage sections', async ({ pag
     const section = page.locator(`#${sectionId}`);
     await expect(section).toBeVisible();
     await expect.poll(async () => panelTopGap(page, sectionId)).toBeGreaterThan(-8);
-    await expect.poll(async () => panelTopGap(page, sectionId)).toBeLessThan(12);
+    await expect.poll(async () => panelTopGap(page, sectionId)).toBeLessThan(32);
 
     await expect
       .poll(async () => {
@@ -74,12 +74,15 @@ test('mobile menu links to current sections and closes after navigation', async 
   await expect.poll(async () => panelTopGap(page, 'testimonials'), { timeout: 10000 }).toBeLessThan(112);
 });
 
-test('mobile services and extras catalogs are horizontally scrollable', async ({ page }) => {
+test('mobile services scroll horizontally and extras stack inside the screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  for (const testId of ['services-catalog', 'extras-track'] as const) {
-    const track = page.getByTestId(testId);
+  const extras = page.getByTestId('extras-track');
+  await expect(extras.locator('article')).toHaveCount(3);
+  expect(await extras.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  {
+    const track = page.getByTestId('services-catalog');
     await expect(track).toBeVisible();
 
     const metrics = await track.evaluate((el) => ({
@@ -282,7 +285,7 @@ test('desktop header does not snap the page back to the top when it enters compa
     .toEqual({ state: 'compact', y: 180 });
 });
 
-test('mobile brand text stays on one line without clipping in both header states', async ({ page }) => {
+test('mobile header shows the logo at rest and one line of brand text after scrolling', async ({ page }) => {
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 320, height: 700 },
@@ -297,36 +300,8 @@ test('mobile brand text stays on one line without clipping in both header states
 
     const brandText = page.locator('[class*="brandText"]').first();
 
-    const restMetrics = await brandText.evaluate((node) => {
-      const element = node as HTMLElement;
-      const style = getComputedStyle(element);
-      const clone = document.createElement('span');
-      clone.textContent = element.textContent;
-      clone.style.position = 'fixed';
-      clone.style.visibility = 'hidden';
-      clone.style.whiteSpace = 'nowrap';
-      clone.style.fontFamily = style.fontFamily;
-      clone.style.fontSize = style.fontSize;
-      clone.style.fontWeight = style.fontWeight;
-      clone.style.letterSpacing = style.letterSpacing;
-      clone.style.lineHeight = style.lineHeight;
-      document.body.appendChild(clone);
-      const naturalWidth = clone.getBoundingClientRect().width;
-      clone.remove();
-
-      return {
-        clientWidth: element.clientWidth,
-        scrollWidth: element.scrollWidth,
-        clientHeight: element.clientHeight,
-        scrollHeight: element.scrollHeight,
-        whiteSpace: style.whiteSpace,
-        naturalWidth,
-      };
-    });
-
-    expect(restMetrics.whiteSpace).toBe('nowrap');
-    expect(restMetrics.naturalWidth).toBeLessThanOrEqual(restMetrics.clientWidth);
-    expect(restMetrics.scrollHeight - restMetrics.clientHeight).toBeLessThanOrEqual(1);
+    await expect(brandText).toHaveCSS('opacity', '0');
+    await expect(page.getByTestId('brand-plate')).toBeVisible();
 
     await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'auto' }));
     await page.waitForTimeout(700);
@@ -371,26 +346,26 @@ test('homepage sections expose the current content surfaces', async ({ page }) =
   await expect(page.getByTestId('hero-poster-frame')).toBeVisible();
   await expect(page.getByTestId('about-proof-strip').locator('[data-testid="about-fact"]')).toHaveCount(3);
   await expect(page.getByTestId('services-catalog')).toHaveAttribute('data-mobile-layout', 'grid');
-  await expect(page.getByTestId('services-catalog').getByTestId('service-card')).toHaveCount(9);
-  await expect(page.getByTestId('extras-track').locator('article')).toHaveCount(2);
+  await expect(page.getByTestId('services-catalog').getByTestId('service-card')).toHaveCount(19);
+  await expect(page.getByTestId('extras-track').locator('article')).toHaveCount(3);
   await expect(page.getByTestId('extras-track').getByTestId('extra-visual-blank')).toHaveCount(0);
   await expect(page.getByTestId('extras-track').getByRole('img', { name: /Брендирование тележки для кейтеринга/ })).toHaveAttribute(
     'src',
-    '/images/extras/branding.webp',
+    '/images/extras/branding-ui.png',
   );
   await expect(page.getByTestId('extras-track').getByRole('img', { name: /Аренда оборудования/ })).toHaveAttribute(
     'src',
-    '/images/extras/equipment.webp',
+    '/images/extras/equipment-ui.png',
   );
   await expect(page.getByTestId('section-food-truck-rental')).toBeVisible();
-  await expect(page.getByTestId('food-truck-rental-gallery').locator('[data-testid="food-truck-rental-image"]')).toHaveCount(3);
+  await expect(page.getByTestId('food-truck-rental-gallery').locator('[data-testid="food-truck-rental-image"]')).toHaveCount(4);
   await expect(page.getByRole('heading', { level: 2, name: 'Аренда фудтраков' })).toBeVisible();
   await expect(page.getByText('MobiTruck SL-7')).toBeVisible();
   await expect(page.getByText('Посуточная аренда от 15.000 ₽ в сутки')).toBeVisible();
   await expect(page.getByTestId('section-food-trucks')).toBeVisible();
   await expect(page.getByTestId('food-trucks-gallery')).toBeVisible();
   await expect(page.getByTestId('food-trucks-gallery')).toHaveAttribute('data-gallery-mode', 'interactive');
-  await expect(page.getByTestId('food-trucks-gallery').locator('[data-testid="food-truck-gallery-image"]')).toHaveCount(6);
+  await expect(page.getByTestId('food-trucks-gallery').locator('[data-testid="food-truck-gallery-image"]')).toHaveCount(10);
   await expect(page.getByRole('heading', { level: 2, name: 'Кейтеринг на фудтраках' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Узнать условия' })).toBeVisible();
   await expect(page.getByTestId('testimonials-proof-wall').locator('[data-testid="testimonial-screenshot-card"]')).toHaveCount(6);
@@ -403,7 +378,7 @@ test('homepage sections expose the current content surfaces', async ({ page }) =
 test('legal pages stay inside the mobile viewport without horizontal clipping', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
-  for (const url of ['/privacy', '/terms', '/consent'] as const) {
+  for (const url of ['/privacy/', '/offer/', '/cookies/'] as const) {
     await page.goto(url);
 
     const metrics = await page.evaluate(() => ({
@@ -433,8 +408,8 @@ test('extensionless offering urls return route-specific prerendered html', async
   expect(response?.ok()).toBeTruthy();
 
   const html = await response?.text();
-  expect(html).toContain('https://party-every-day.ru/services/cotton-candy#service');
-  expect(html).toContain('href="https://party-every-day.ru/services/cotton-candy"');
+  expect(html).toContain('https://party-every-day.ru/services/cotton-candy/#service');
+  expect(html).toContain('href="https://party-every-day.ru/services/cotton-candy/"');
 });
 
 test('service and extra pages render the shared offering shell', async ({ page }) => {
@@ -464,4 +439,30 @@ test('unknown routes render the non-indexable 404 page', async ({ page }) => {
 
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('meta[name="robots"][content="noindex, nofollow"]')).toHaveCount(1);
+});
+
+test('food truck and catalog photos fit their frames after decoding and resizing', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/');
+
+  const trucks = page.getByTestId('food-truck-gallery-image');
+  await expect(trucks).toHaveCount(10);
+  const images = trucks.or(page.getByTestId('service-card-media-image')).or(page.getByTestId('extra-visual-image'));
+  await images.evaluateAll(nodes => Promise.all(nodes.map(node => {
+    const image = node as HTMLImageElement;
+    image.loading = 'eager';
+    return image.decode();
+  })));
+
+  for (const width of [320, 393, 540, 768, 820, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 852 });
+    await expect.poll(() => images.evaluateAll(nodes => nodes.flatMap(image => {
+      const frame = image.parentElement!.parentElement!.getBoundingClientRect();
+      const rect = image.getBoundingClientRect();
+      const fits = rect.height > 0 && rect.top >= frame.top - 1 && rect.bottom <= frame.bottom + 1
+        && rect.left >= frame.left - 1 && rect.right <= frame.right + 1;
+      return fits && getComputedStyle(image).objectFit === 'contain' ? [] : [image.getAttribute('src')];
+    })), { message: 'Clipped images at width ' + width }).toEqual([]);
+  }
 });

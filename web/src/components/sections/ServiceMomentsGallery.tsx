@@ -159,7 +159,12 @@ export function ServiceMomentsGallery({ images }: ServiceMomentsGalleryProps) {
 
         <div className={styles.track} data-testid="offering-gallery-track">
           {images.map((image, index) => (
-            <article key={image.id} className={styles.slide} data-testid="offering-gallery-slide">
+            <article
+              key={image.id}
+              className={styles.slide}
+              style={{ aspectRatio: `${image.width} / ${image.height}` }}
+              data-testid="offering-gallery-slide"
+            >
               <button
                 ref={(node) => {
                   triggerRefs.current[image.id] = node;

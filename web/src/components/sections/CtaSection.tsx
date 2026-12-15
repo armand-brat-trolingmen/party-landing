@@ -149,15 +149,12 @@ export function CtaSection({ id, title, description, sectionTestId = 'section-ct
   const variant = 'home';
   const resolvedId = id ?? (sectionTestId === 'section-cta' ? 'cta' : undefined);
   const leadForm = useLeadForm();
+  const { submitWithSmartCaptchaToken, handleSubmit } = leadForm;
   const executeSmartCaptchaRef = useRef<(() => void) | null>(null);
   const smartCaptchaSiteKey = getSmartCaptchaSiteKey();
-  const [isCaptchaReady, setIsCaptchaReady] = useState(!Boolean(smartCaptchaSiteKey));
+  const [isCaptchaReady, setIsCaptchaReady] = useState(false);
   const isSuccess = leadForm.status === 'success';
   const isError = leadForm.status === 'error' && Boolean(leadForm.statusMessage);
-
-  useEffect(() => {
-    setIsCaptchaReady(!Boolean(smartCaptchaSiteKey));
-  }, [smartCaptchaSiteKey]);
 
   const handleSmartCaptchaToken = useCallback(
     (token: string) => {
@@ -165,9 +162,9 @@ export function CtaSection({ id, title, description, sectionTestId = 'section-ct
         return;
       }
 
-      void leadForm.submitWithSmartCaptchaToken(token);
+      void submitWithSmartCaptchaToken(token);
     },
-    [leadForm.submitWithSmartCaptchaToken],
+    [submitWithSmartCaptchaToken],
   );
 
   const handleSmartCaptchaExecuteReady = useCallback(
@@ -181,7 +178,7 @@ export function CtaSection({ id, title, description, sectionTestId = 'section-ct
   const handleSmartCaptchaSubmit = useCallback(
     (event: FormEvent<HTMLFormElement>) => {
       if (!smartCaptchaSiteKey) {
-        void leadForm.handleSubmit(event);
+        void handleSubmit(event);
         return;
       }
 
@@ -193,7 +190,7 @@ export function CtaSection({ id, title, description, sectionTestId = 'section-ct
 
       executeSmartCaptchaRef.current();
     },
-    [leadForm.handleSubmit, smartCaptchaSiteKey],
+    [handleSubmit, smartCaptchaSiteKey],
   );
 
   const isNameInvalid = Boolean(leadForm.errors.name) || leadForm.hasGeneralError;
@@ -210,7 +207,7 @@ export function CtaSection({ id, title, description, sectionTestId = 'section-ct
           />
         </div>
 
-        <form className={styles.form} data-testid="cta-inline-form" onSubmit={handleSmartCaptchaSubmit} noValidate>
+        <form className={`${styles.form} ym-hide-content`} data-testid="cta-inline-form" onSubmit={handleSmartCaptchaSubmit} noValidate>
           <label className={styles.honeypot} aria-hidden="true">
             <span>Company</span>
             <input
@@ -225,7 +222,7 @@ export function CtaSection({ id, title, description, sectionTestId = 'section-ct
           <label className={styles.field}>
             <span className={styles.fieldLabel}>Имя</span>
             <input
-              className={styles.input}
+              className={`${styles.input} ym-disable-keys`}
               name="name"
               autoComplete="name"
               maxLength={16}
@@ -239,7 +236,7 @@ export function CtaSection({ id, title, description, sectionTestId = 'section-ct
           <label className={styles.field}>
             <span className={styles.fieldLabel}>Телефон</span>
             <input
-              className={styles.input}
+              className={`${styles.input} ym-disable-keys`}
               name="phone"
               autoComplete="tel"
               placeholder="+7 (999) 999-99-99"
@@ -302,7 +299,7 @@ export function CtaSection({ id, title, description, sectionTestId = 'section-ct
       </div>
 
       <p className={styles.note}>
-        Отправляя форму вы принимаете условия передачи данных и согласны с{' '}
+        Укажите своё имя и телефон. Сотрудник получит заявку через ВКонтакте и перезвонит. Дата не бронируется. Ознакомьтесь с{' '}
         <a className={styles.noteLink} href="/privacy/">
           политикой конфиденциальности
         </a>

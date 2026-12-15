@@ -492,7 +492,7 @@ export const homePageContent = {
     description:
       'Оставьте контакты, и мы быстро свяжемся, поможем подобрать формат и подскажем следующий шаг.',
     actionLabel: 'Заказать',
-    consentPrefix: 'Нажимая на кнопку, вы соглашаетесь с',
+    consentPrefix: 'Перед отправкой ознакомьтесь с',
   },
   moments: {
     eyebrow: 'Лента моментов',

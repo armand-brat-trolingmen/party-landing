@@ -1,3 +1,4 @@
+import { getChoice } from '../cookies/consent';
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
 import { getStoredLeadAttribution } from '../trafficSource/attribution';
 import { LeadApiError, submitLead } from './api';
@@ -35,7 +36,7 @@ const metrikaCounterId = 115063234;
 const metrikaFormSubmitGoal = 'form_submit';
 
 function trackSuccessfulLeadSubmit() {
-  window.ym?.(metrikaCounterId, 'reachGoal', metrikaFormSubmitGoal);
+  if (getChoice() === 'yes') window.ym?.(metrikaCounterId, 'reachGoal', metrikaFormSubmitGoal);
 }
 
 export function useLeadForm() {
@@ -44,7 +45,7 @@ export function useLeadForm() {
   const [status, setStatus] = useState<LeadSubmitStatus>('idle');
   const [hasGeneralError, setHasGeneralError] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
-  const [attributionValues, setAttributionValues] = useState<LeadAttributionPayload>(() => getStoredLeadAttribution());
+  const [attributionValues, setAttributionValues] = useState<LeadAttributionPayload>(() => getChoice() === 'yes' ? getStoredLeadAttribution() : {});
   const [honeypotValue, setHoneypotValue] = useState('');
   // Capture immediately so the server can detect form posts that happen too fast.
   const [formStartedAt, setFormStartedAt] = useState(createFormStartedAt);
@@ -125,7 +126,7 @@ export function useLeadForm() {
       }
 
       setValues(nextValues);
-      const nextAttributionValues = getStoredLeadAttribution();
+      const nextAttributionValues = getChoice() === 'yes' ? getStoredLeadAttribution() : {};
       setAttributionValues(nextAttributionValues);
       setErrors({});
       setHasGeneralError(false);

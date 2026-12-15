@@ -5,7 +5,7 @@ import { DonutLogo } from '../branding/DonutLogo';
 import styles from './SiteFooter.module.css';
 
 const DATA_NOTICE_TEXT =
-  'Мы собираем обезличенные метаданные пользователя (cookie, данные об IP-адресе и местоположении) для нормального функционирования сайта и если вы не желаете, чтобы эти данные обрабатывались, то пожалуйста покиньте сайт.';
+  'С вашего разрешения сайт использует cookie и Яндекс Метрику для анализа посещений и источников заявок.';
 
 function FooterSocialIcon({ id }: { id: SocialLink['id'] }) {
   if (id === 'telegram') {
@@ -101,6 +101,9 @@ export function SiteFooter() {
           </div>
 
           <div className={styles.legalLinks}>
+            <button type="button" className={styles.legalLink} onClick={() => window.dispatchEvent(new Event('party:privacy'))}>
+              Настройки cookie
+            </button>
             {siteConfig.legal.links.map((legalLink) => (
               <a key={legalLink.href} className={styles.legalLink} href={legalLink.href}>
                 {legalLink.label}

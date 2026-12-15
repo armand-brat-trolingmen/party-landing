@@ -60,7 +60,7 @@
 
 .media {
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   background: #f5f8f8;
   overflow: hidden;
 }
@@ -106,7 +106,13 @@
   font-weight: 900;
 }
 
-@media (max-width: 980px) {
+@media (min-width: 600px) and (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
   .grid {
     grid-template-columns: 1fr;
   }

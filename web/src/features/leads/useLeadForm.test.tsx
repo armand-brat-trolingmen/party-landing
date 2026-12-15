@@ -28,7 +28,9 @@ function LeadFormHarness() {
   );
 }
 
+beforeEach(() => { document.cookie = 'party_analytics_v1=yes; path=/'; });
 afterEach(() => {
+  document.cookie = 'party_analytics_v1=; Max-Age=0; path=/';
   submitLeadMock.mockReset();
   delete window.ym;
   vi.useRealTimers();

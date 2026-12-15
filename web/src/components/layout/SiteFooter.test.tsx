@@ -28,7 +28,7 @@ test('renders compact footer with contact data, legal details, legal links, and 
   expect(within(footer).getByText(siteConfig.legal.business.address)).toBeInTheDocument();
 
   expect(
-    within(footer).getByText(/Мы собираем обезличенные метаданные пользователя \(cookie, данные об IP-адресе и местоположении\)/i),
+    within(footer).getByText(/С вашего разрешения сайт использует cookie и Яндекс Метрику/i),
   ).toBeInTheDocument();
 
   for (const legalLink of siteConfig.legal.links) {

@@ -20,10 +20,10 @@ test('renders privacy page with the shared legal shell and live footer contacts'
 
   expect(screen.getByRole('heading', { level: 1, name: siteConfig.legal.documents.privacy.title })).toBeInTheDocument();
   expect(screen.getByTestId('legal-document-sheet')).toBeInTheDocument();
-  expect(screen.getByText('г. Москва 2026 г.')).toBeInTheDocument();
-  expect(screen.getByRole('heading', { level: 2, name: '1. ОПРЕДЕЛЕНИЕ ТЕРМИНОВ' })).toBeInTheDocument();
-  expect(screen.getByText(/«Персональные данные» - любая информация/)).toBeInTheDocument();
-  expect(screen.getByText(/Контактный телефон Пользователя/)).toBeInTheDocument();
+  expect(screen.getByText('г. Москва · 15 декабря 2026 года')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 2, name: '1. Кто обрабатывает данные' })).toBeInTheDocument();
+  expect(screen.getByText(/Оператор персональных данных — ИП/)).toBeInTheDocument();
+  expect(screen.getByText(/просим имя и контактный телефон/)).toBeInTheDocument();
   expect(screen.getByTestId('legal-document-sheet').querySelector(`.${styles.sheetHeader}`)).toBeNull();
   expect(screen.getByRole('link', { name: siteConfig.contacts.phone.display })).toHaveAttribute(
     'href',
@@ -45,14 +45,14 @@ test('keeps distinct legal page titles while rendering the real offer and cookie
 
   expect(screen.getByRole('heading', { level: 1, name: siteConfig.legal.documents.offer.title })).toBeInTheDocument();
   expect(screen.getByTestId('legal-document-sheet')).toBeInTheDocument();
-  expect(screen.getByText(/«14» апреля 2026 года/)).toBeInTheDocument();
-  expect(screen.getByRole('heading', { level: 2, name: '1. ОБЩИЕ ПОЛОЖЕНИЯ' })).toBeInTheDocument();
-  expect(screen.getByText(/Полным и безоговорочным акцептом настоящей оферты/)).toBeInTheDocument();
+  expect(screen.getByText(/15 декабря 2026 года/)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 2, name: '1. Стороны и предмет договора' })).toBeInTheDocument();
+  expect(screen.getByText(/При безналичном расчёте стороны могут заранее согласовать предоплату/)).toBeInTheDocument();
   expect(screen.queryByText(/подготовка и согласование программы Мероприятия/i)).not.toBeInTheDocument();
   expect(screen.queryByText(/бронирование площадки для проведения Мероприятия/i)).not.toBeInTheDocument();
   expect(screen.queryByText(/подготовка и сбор реквизита, костюмов, декораций/i)).not.toBeInTheDocument();
   expect(screen.queryByText(/транспортировка реквизита, костюмов, декораций/i)).not.toBeInTheDocument();
-  expect(screen.getByText(/перевозка, погрузка и разгрузка оборудования, тележек и расходных материалов/i)).toBeInTheDocument();
+  expect(screen.getByText(/Фиксированный штраф за отмену не взимается/i)).toBeInTheDocument();
 
   rerender(
     <HelmetProvider>
@@ -64,9 +64,9 @@ test('keeps distinct legal page titles while rendering the real offer and cookie
 
   expect(screen.getByRole('heading', { level: 1, name: siteConfig.legal.documents.cookies.title })).toBeInTheDocument();
   expect(screen.getByTestId('legal-document-sheet')).toBeInTheDocument();
-  expect(screen.getByRole('heading', { level: 2, name: '1. Общие положения' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { level: 2, name: '2. Что такое Cookies?' })).toBeInTheDocument();
-  expect(screen.getByText(/Яндекс Метрика/)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 2, name: '1. Что сохраняет сайт' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 2, name: '2. Собственные cookie сайта' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: '3. Яндекс Метрика' })).toBeInTheDocument();
   expect(screen.queryByText(/Roistat/i)).not.toBeInTheDocument();
   expect(screen.queryByText(/Google Tag Manager/)).not.toBeInTheDocument();
   expect(screen.queryByText(/Google Analytics/)).not.toBeInTheDocument();

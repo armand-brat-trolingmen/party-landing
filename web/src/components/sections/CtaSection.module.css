@@ -3,6 +3,21 @@
   padding-block: clamp(4rem, 9vh, 6.4rem);
 }
 
+.band,
+.bandInner,
+.content,
+.copy,
+.form,
+.field,
+.input {
+  min-width: 0;
+}
+
+.copy,
+.note {
+  overflow-wrap: anywhere;
+}
+
 .band {
   width: 100%;
   display: grid;
@@ -44,6 +59,7 @@
   display: grid;
   gap: 1.1rem;
   max-width: 34rem;
+  container-type: inline-size;
 }
 
 .copy :global(.site-section__header) {
@@ -54,9 +70,11 @@
   max-width: 31rem;
 }
 
-.copy :global(h2) {
+.band .copy :global(h2) {
+  font-size: clamp(1.3rem, 8cqi, 3.2rem);
+  line-height: 1.06;
   text-wrap: balance;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   word-break: normal;
   hyphens: manual;
 }
@@ -91,6 +109,8 @@
 }
 
 .input {
+  width: 100%;
+  font-size: max(1rem, 16px);
   min-height: 3.85rem;
   padding: 1rem 1.2rem;
   border-radius: var(--radius-pill);
@@ -330,11 +350,6 @@
   .innerBand {
     gap: 1.35rem;
     padding: 1.2rem;
-  }
-
-  .copy :global(h2) {
-    font-size: clamp(1.95rem, 9.4vw, 3rem);
-    line-height: 0.95;
   }
 
   .copy :global(.site-section__description) {

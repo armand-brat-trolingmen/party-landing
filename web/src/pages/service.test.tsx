@@ -249,7 +249,7 @@ test('renders burgers gallery after the new photo batch was added', () => {
 test('uses the requested updated photo batches for food and drink services', () => {
   expect(serviceGalleries['belgian-waffles']).toHaveLength(8);
   expect(serviceGalleries['craft-lemonade']).toHaveLength(3);
-  expect(serviceGalleries['bubble-tea']).toHaveLength(6);
+  expect(serviceGalleries['bubble-tea']).toHaveLength(5);
   expect(serviceGalleries['roll-ice-cream']).toHaveLength(7);
   expect(serviceGalleries['roll-ice-cream']?.[0]?.alt).toContain('Ролл-мороженое');
   expect(serviceGalleries['scoop-ice-cream']).toHaveLength(5);

@@ -88,3 +88,25 @@
     width: 100%;
   }
 }
+.actions { display: grid; gap: .5rem; }
+.banner { max-height: 80dvh; overflow-y: auto; }
+@media (max-width: 720px) {
+  .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acceptButton { padding: .65rem .25rem; min-width: 0; font-size: .9rem; }
+}
+
+@media (max-width: 420px), (max-height: 500px) {
+  .banner {
+    gap: 0.65rem;
+    padding: 0.8rem;
+  }
+
+  .copy {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .acceptButton {
+    min-height: 2.8rem;
+  }
+}

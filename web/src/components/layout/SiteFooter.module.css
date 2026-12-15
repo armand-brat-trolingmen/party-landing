@@ -157,6 +157,7 @@
 }
 
 .legalLink {
+  background: transparent; border: 0; padding: 0; cursor: pointer;
   color: rgba(255, 253, 248, 0.74);
   font-size: 0.92rem;
   font-weight: 500;
